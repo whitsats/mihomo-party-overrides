@@ -17,9 +17,22 @@
 
 ---
 
-## 二、 架构分工与模块契约
+## 二、 最新推荐：单文件统一覆写（`unified-ai-ms-20261201.js`）
 
-本仓库提供两个职责正交、互不干扰的 JavaScript 覆写模块，执行于客户端启动管道的预编译阶段（Pre-Run Pipeline）：
+自 `2026-12-01` 起，旧版拆分脚本已合并为单文件全局覆写 [`unified-ai-ms-20261201.js`](unified-ai-ms-20261201.js)（适用于 **Clash Party / Mihomo Party** 与 **FlClash**）：
+
+- **自动定位主策略组**：从 `proxy-groups` 中自动识别 `节点选择` / `节点列表` / `MATCH` 主代理组，无需硬编码组名。
+- **Fake-IP & 分层 DNS 接管**：启用 `198.18.0.1/16` Fake-IP（关闭 IPv6），国内走阿里/腾讯 DoH，海外 AI/研发域名通过 `nameserver-policy` 与 `fallback` 走 `#<主代理组>` 解析（Google/Cloudflare DoH）。
+- **国内外 AI 与开发服务分流前置注入**：
+  - **走主代理组**：海外大模型/开发平台（`z.ai`、`siliconflow.com`、`moonshot.ai`、`minimax.io`、`qwen.ai`、阿里云国际 DashScope/MaaS、`freebuff.com`、`codebuff.com`、`githubcopilot.com`、GitHub、`antigravity`、Google/DeepMind 相关）。
+  - **直连（`DIRECT`）**：国内大模型平台（智谱/GLM、硅基流动 `.cn`、月之暗面 `.cn`、MiniMax 国内、商汤、豆包、千问、DashScope 国内、火山方舟、腾讯混元/元宝、讯飞星火、文心/千帆）、`bing.com`、`rewards.microsoft.com` 及指定跳板机 SSH（`35.212.225.115:22`）。
+- **使用注意**：导入并启用该脚本时，请**关闭旧的拆分脚本**，并**保持客户端自身的 DNS 覆写开关关闭**，避免重复覆盖 `config.dns`。
+
+---
+
+## 三、 旧版拆分脚本（归档保留）
+
+本目录同时保留早期分模块版本，执行于客户端启动管道的预编译阶段（Pre-Run Pipeline）：
 
 ```mermaid
 flowchart TD
@@ -46,7 +59,7 @@ flowchart TD
 
 ---
 
-## 三、 安装与配置指引 (Mihomo Party)
+## 四、 安装与配置指引 (Mihomo Party / Clash Party)
 
 1. 打开 **Mihomo Party**，进入左侧导航栏的 **「覆写（Override）」** 菜单。
 2. 点击右上角 **「新建」**，选择类型为 **JavaScript**。
@@ -58,6 +71,6 @@ flowchart TD
 
 ---
 
-## 四、 许可证
+## 五、 许可证
 
 本项目基于 [MIT](LICENSE) 许可证开源。
